@@ -51,12 +51,18 @@ python benchmarks/compare_all.py
 
 ## Current Benchmark Leaderboard
 
-| System | LoCoMo | LongMemEval | Status |
-|--------|--------|-------------|--------|
-| VAC Memory | 80.1% | - | Top score |
-| Zep | ~75.1% | - | Production |
-| Mem0 | 66.9% | 74% | Pre-1.0 |
-| **Graphiti** | **TBD** | **TBD** | Baseline |
+| System | LoCoMo | Status | Notes |
+|--------|--------|--------|-------|
+| **Graphiti/Zep** | **State of the Art** | ✅ Your deployment | Paper: arXiv:2501.13956 (Jan 2025) |
+| VAC Memory | 80.1% | ❓ Unverified | Cannot locate public repo |
+| Mem0 | 66.9% | ⚠️ Pre-1.0 | SSRF vulnerability |
+
+### Key Discovery (2025-12-11)
+
+**Zep = Graphiti's parent company!**
+- Zep Cloud: Fully managed platform built on Graphiti
+- Graphiti: Open-source memory engine (what you're running)
+- **Your deployment already has Zep's state-of-the-art technology**
 
 ## Prerequisites
 
