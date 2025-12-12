@@ -5,9 +5,9 @@ Comparative evaluation framework for AI memory architectures using standardized 
 ## Purpose
 
 Side-by-side comparison of memory systems for learning/research:
-- **Graphiti** (baseline) - Your existing FalkorDB + LanceDB deployment
+- **Graphiti** (baseline) - Your existing FalkorDB + LanceDB deployment (port 8000)
+- **OpenMemory** ✅ DEPLOYED - CaviraOSS HSG v3 system (port 8080)
 - **Zep** (~75.1% LoCoMo) - Session-aware, production-ready
-- **VAC Memory** (80.1% LoCoMo) - Top benchmark score
 - **Mem0** (66.9% LoCoMo) - Pre-1.0, for reference only
 
 ## Structure
@@ -20,8 +20,8 @@ memory-benchmarks/
 │   └── latency_test.py     # Query latency comparison
 ├── systems/
 │   ├── graphiti/           # Config for existing deployment
-│   ├── zep/                # Docker deployment
-│   └── vac-memory/         # If deployment viable
+│   ├── openmemory/         # ✅ CaviraOSS OpenMemory (deployed)
+│   └── zep/                # Docker deployment (planned)
 ├── results/                # Benchmark results
 ├── docs/                   # Research and documentation
 └── docker-compose.yml      # Multi-system orchestration
@@ -53,16 +53,19 @@ python benchmarks/compare_all.py
 
 | System | LoCoMo | Status | Notes |
 |--------|--------|--------|-------|
-| **Graphiti/Zep** | **State of the Art** | ✅ Your deployment | Paper: arXiv:2501.13956 (Jan 2025) |
-| VAC Memory | 80.1% | ❓ Unverified | Cannot locate public repo |
+| **Graphiti/Zep** | **State of the Art** | ✅ Port 8000 | Paper: arXiv:2501.13956 (Jan 2025) |
+| **OpenMemory** | **80.1%** (claimed) | ✅ Port 8080 | HSG v3 + FAISS + BM25 |
 | Mem0 | 66.9% | ⚠️ Pre-1.0 | SSRF vulnerability |
 
-### Key Discovery (2025-12-11)
+### Key Discoveries
 
-**Zep = Graphiti's parent company!**
-- Zep Cloud: Fully managed platform built on Graphiti
-- Graphiti: Open-source memory engine (what you're running)
-- **Your deployment already has Zep's state-of-the-art technology**
+**2025-12-11**: Zep = Graphiti's parent company! Your deployment already has state-of-the-art technology.
+
+**2025-12-12**: OpenMemory deployed and benchmarked:
+- 100% accuracy on simple queries (both systems tied)
+- OpenMemory: 2.8ms warm query latency, 5 cognitive memory sectors
+- Graphiti: 3-6ms query latency, knowledge graph with temporal validity
+- See `results/2025-12-11_openmemory_vs_graphiti.md` for full comparison
 
 ## Prerequisites
 

@@ -1,12 +1,15 @@
 # AI Memory Architecture Research Summary
 
 **Date**: 2025-12-11
+**Updated**: 2025-12-12
 **Goal**: Evaluate memory systems for potential deployment alongside Graphiti
-**Outcome**: **No action needed** - existing Graphiti deployment is state-of-the-art
+**Outcome**: ✅ **OpenMemory deployed** for side-by-side comparison
 
 ## Executive Summary
 
-Research revealed a critical insight: **Graphiti IS Zep's open-source memory engine**. Your current deployment already uses the state-of-the-art memory architecture that powers Zep's production platform.
+Research revealed two key insights:
+1. **Graphiti IS Zep's open-source memory engine** - your deployment uses state-of-the-art technology
+2. **OpenMemory (CaviraOSS)** is now deployed on port 8080 for comparison - different architecture (cognitive sectors vs knowledge graph)
 
 ## Research Findings
 
@@ -26,12 +29,11 @@ Research revealed a critical insight: **Graphiti IS Zep's open-source memory eng
 
 | System | LoCoMo Score | Status | Recommendation |
 |--------|-------------|--------|----------------|
-| **Graphiti/Zep** | State of Art | ✅ Production | Keep |
-| VAC Memory | 80.1% | ❓ Unverified | Cannot locate |
+| **Graphiti/Zep** | State of Art | ✅ Port 8000 | Keep (baseline) |
+| **OpenMemory** | 80.1% (claimed) | ✅ Port 8080 | Deployed for comparison |
 | Mem0 | 66.9% | ⚠️ Pre-1.0 | Skip (SSRF vuln) |
-| OpenMemory | Unknown | MCP only | No benchmarks |
 
-**Note**: The "80.1% VAC Memory" claim from OpenMemory research could not be independently verified. No public VAC Memory repository was found.
+**Update 2025-12-12**: OpenMemory (CaviraOSS) is now deployed and benchmarked. Both systems achieved 100% on simple query tests.
 
 ### 3. Mem0 Evaluation
 
@@ -64,28 +66,22 @@ PaulOS Memory Architecture (Production)
 
 ## Recommendations
 
-### Immediate Actions
+### Current State (2025-12-12)
 
-1. **No additional memory systems needed** - you have the best available
-2. **Benchmark your Graphiti** - establish your own LoCoMo baseline
-3. **Read the Zep paper** - understand the architecture you're running
-   - arXiv:2501.13956: "Zep: A Temporal Knowledge Graph Architecture for Agent Memory"
+Two memory systems are now running side-by-side:
 
-### Optional Future Work
+| System | Port | Architecture | Use For |
+|--------|------|--------------|---------|
+| **Graphiti** | 8000 | Knowledge graph (nodes + facts) | Long-term knowledge, relationships |
+| **OpenMemory** | 8080 | Cognitive sectors (5 types) | Session memory, research collection |
 
-1. **LoCoMo Benchmark**
-   - Download dataset when location confirmed
-   - Run evaluation harness against Graphiti
-   - Document your accuracy score
+### Next Steps
 
-2. **Monitor Mem0**
-   - Watch for v1.0 release
-   - Check if SSRF vulnerability resolved
-   - Re-evaluate when production-ready
-
-3. **Explore VAC Memory**
-   - If repository is found, evaluate architecture
-   - 80.1% claim needs verification
+1. **Run full LoCoMo benchmark** on both systems for official comparison
+2. **Test multi-project isolation** with real research data
+3. **Evaluate which architecture suits which use case**:
+   - Graphiti: Better for entity relationships (who works where, who knows whom)
+   - OpenMemory: Better for categorized knowledge (facts vs events vs procedures)
 
 ## Research Sources
 
@@ -107,9 +103,14 @@ PaulOS Memory Architecture (Production)
 
 ## Conclusion
 
-The research journey led to an unexpected but positive outcome: **you already have the state-of-the-art memory system**. Graphiti, which powers your PaulOS deployment, is the open-source engine behind Zep's benchmark-leading memory platform.
+The research journey led to valuable insights:
 
-No additional deployments are recommended. Focus instead on:
-1. Benchmarking your existing setup
-2. Optimizing for your specific use cases
-3. Contributing improvements upstream to Graphiti
+1. **Graphiti is state-of-the-art** - it's the engine behind Zep's production platform
+2. **OpenMemory offers a different paradigm** - cognitive memory sectors vs knowledge graphs
+3. **Both are now deployed** for side-by-side comparison
+
+Having two complementary systems provides:
+- **Graphiti**: Best for relational knowledge (entity graphs, temporal facts)
+- **OpenMemory**: Best for categorized knowledge (episodic vs semantic vs procedural)
+
+See `results/2025-12-11_openmemory_vs_graphiti.md` for detailed benchmark comparison.
